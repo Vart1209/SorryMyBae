@@ -94,6 +94,15 @@ window.CARD_CONFIG = {
       locationButtonLabel: "Xem ảnh chùa & chỗ chụp sinh nhật 📸",
       plan: "Đưa em đi makeup xinh lung linh → Qua chùa cổ chụp áo dài / chụp bộ ảnh sinh nhật thật xịn 🎀",
       dressCode: "Đồ xinh xẻo chụp concept nèo em oi 👗✨",
+      vibeTitle: "Demo vibe chụp sinh nhật (bấm xem TikTok nha)",
+      vibeLinks: [
+        { label: "Vibe 1 ✨", url: "https://vt.tiktok.com/ZSGEvDfTM/" },
+        { label: "Vibe 2 🎀", url: "https://vt.tiktok.com/ZSGEv95Xn/" },
+        { label: "Vibe 3 🎂", url: "https://vt.tiktok.com/ZSGEvxM6g/" },
+        { label: "Vibe 4 💖", url: "https://vt.tiktok.com/ZSGEvQymV/" },
+        { label: "Vibe 5 🌸", url: "https://vt.tiktok.com/ZSGEv3XgT/" },
+        { label: "Vibe 6 📸", url: "https://vt.tiktok.com/ZSGEvcADN/" },
+      ],
       note: "Bấm vào nút địa điểm ở trên để chọn trước background chụp ảnh em ưng nhất nha!",
       places: [
         {

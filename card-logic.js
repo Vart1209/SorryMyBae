@@ -72,10 +72,27 @@
     };
   }
 
+  function normalizeVibeLink(rawLink, index) {
+    if (typeof rawLink === "string") {
+      const url = trimString(rawLink);
+      return url ? { label: `Vibe ${index + 1}`, url } : null;
+    }
+    const l = rawLink && typeof rawLink === "object" ? rawLink : {};
+    const url = trimString(l.url);
+    if (!url) return null;
+    return {
+      label: trimString(l.label) || `Vibe ${index + 1}`,
+      url,
+    };
+  }
+
   function normalizeSession(rawSession, index) {
     const s = rawSession && typeof rawSession === "object" ? rawSession : {};
     const places = Array.isArray(s.places)
       ? s.places.map(normalizePlace).filter((p) => p.name.length > 0)
+      : [];
+    const vibeLinks = Array.isArray(s.vibeLinks)
+      ? s.vibeLinks.map(normalizeVibeLink).filter(Boolean)
       : [];
     return {
       ...DEFAULT_SESSION,
@@ -83,6 +100,9 @@
       id: trimString(s.id) || `session-${index + 1}`,
       places,
       hasPlaces: places.length > 0,
+      vibeLinks,
+      hasVibeLinks: vibeLinks.length > 0,
+      vibeTitle: trimString(s.vibeTitle) || "Demo vibe chụp sinh nhật",
       locationButtonLabel:
         trimString(s.locationButtonLabel) ||
         (places.length > 0 ? "Xem ảnh địa điểm gần đây 📸" : ""),

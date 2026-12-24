@@ -196,6 +196,21 @@
       dl.appendChild(createTicketRow("✨ Lịch trình", session.plan));
       dl.appendChild(createTicketRow("👗 Dress code", session.dressCode));
 
+      if (session.hasVibeLinks) {
+        const vibeWrap = document.createElement("div");
+        vibeWrap.className = "vibe-links-grid";
+        for (const item of session.vibeLinks) {
+          const a = document.createElement("a");
+          a.className = "vibe-chip";
+          a.href = item.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = `${item.label} ↗`;
+          vibeWrap.appendChild(a);
+        }
+        dl.appendChild(createTicketRow("🎬 Demo vibe", session.vibeTitle, vibeWrap));
+      }
+
       section.appendChild(notchLeft);
       section.appendChild(notchRight);
       section.appendChild(top);
