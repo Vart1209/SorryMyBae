@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thiệp hồng xin lỗi gửi em yêu 💌</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Hiệu ứng nền cánh hoa / tim hồng nhẹ -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+      <div id="petals-layer" class="petals-layer"></div>
+    </div>
+
+    <!-- Canvas pháo giấy khi đồng ý -->
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Nút nhạc nền (chỉ hiện nếu config.js có musicUrl) -->
+    <button
+      id="music-toggle"
+      class="music-toggle hidden"
+      type="button"
+      aria-label="Bật hoặc tắt nhạc nền"
+      aria-pressed="false"
+    >
+      <span class="music-icon" aria-hidden="true">♪</span>
+      <span class="music-label">Nhạc nền</span>
+    </button>
+    <audio id="bgm-audio" loop preload="none"></audio>
+
+    <main class="app-shell">
+      <!-- MÀN 1: PHONG BÌ HỒNG ĐÓNG -->
+      <section
+        id="stage-envelope"
+        class="stage stage-envelope is-active"
+        aria-label="Phong bì thiệp mời"
+      >
+        <div class="envelope-intro">
+          <span class="pill-kicker" id="envelope-badge">Gửi em iuuuu của anhh</span>
+          <h1 class="intro-heading" id="envelope-heading">
+            Em coá một chiếc "thiệp hồng" nho nhỏ nì
+          </h1>
+        </div>
+
+        <button
+          id="envelope-trigger"
+          class="envelope-wrapper"
+          type="button"
+          aria-label="Bấm để mở thiệp hồng"
+        >
+          <div class="envelope" id="envelope-box">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter-peek">
+              <div class="peek-line peek-title"></div>
+              <div class="peek-line"></div>
+              <div class="peek-line short"></div>
+            </div>
+            <div class="envelope-pocket-left"></div>
+            <div class="envelope-pocket-right"></div>
+            <div class="envelope-pocket-bottom"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal" aria-hidden="true">
+              <span class="wax-seal-heart">♥</span>
+            </div>
+          </div>
+          <span class="tap-hint" id="envelope-hint">Chạm để mở thiệp hồng nha ✨</span>
+        </button>
+      </section>
+
+      <!-- MÀN 2: THIỆP XIN LỖI & VÉ MỜI ĐI DATE -->
+      <section
+        id="stage-card"
+        class="stage stage-card"
+        aria-label="Nội dung thiệp xin lỗi và lời mời đi date"
+        hidden
+      >
+        <article class="invitation-card">
+          <div class="card-inner-border">
+            <header class="card-header">
+              <span class="card-tag" id="card-tag">LỜI XIN LỖI NHỎ • TỪ TRÁI TIM</span>
+              <h2 class="card-title" id="apology-title"></h2>
+              <div class="gold-divider" aria-hidden="true">
+                <span></span><em>✦</em><span></span>
+              </div>
+            </header>
+
+            <div class="apology-body" id="apology-body"></div>
+
+            <div class="gift-highlight hidden" id="gift-highlight"></div>
+
+            <!-- Khung ảnh Polaroid tùy chọn -->
+            <figure class="polaroid-frame hidden" id="polaroid-frame">
+              <img id="polaroid-img" src="" alt="Ảnh kỷ niệm của hai tụi mình" loading="lazy" />
+              <figcaption id="polaroid-caption"></figcaption>
+            </figure>
+
+            <!-- Danh sách các tấm Vé Mời Đi Date -->
+            <div class="tickets-container" id="tickets-container"></div>
+
+            <!-- Khu vực nút phản hồi -->
+            <div class="action-area">
+              <p class="pleading-whisper" id="pleading-whisper" aria-live="polite"></p>
+              <div class="action-primary">
+                <button id="btn-accept" class="btn btn-accept" type="button"></button>
+              </div>
+              <div class="action-stage" id="action-stage">
+                <button id="btn-decline" class="btn btn-decline" type="button"></button>
+              </div>
+            </div>
+
+            <footer class="card-signoff">
+              <span>Thương em nhiều,</span>
+              <strong id="card-sender">Vũ Anh</strong>
+            </footer>
+          </div>
+        </article>
+      </section>
+
+      <!-- MÀN 3: CHỐT KÈO ĂN MỪNG -->
+      <section
+        id="stage-accepted"
+        class="stage stage-accepted"
+        aria-label="Xác nhận đi date"
+        hidden
+      >
+        <div class="accepted-card">
+          <div class="accepted-stamp" aria-hidden="true">ĐÃ CHỐT KÈO 💖</div>
+          <h2 class="accepted-title" id="accepted-title"></h2>
+          <p class="accepted-subtitle" id="accepted-subtitle"></p>
+
+          <div class="confirm-pass">
+            <div class="confirm-pass-header">
+              <span>🎟️ THẺ HẸN HÒ CHÍNH THỨC</span>
+              <span class="confirm-pass-status">CONFIRMED</span>
+            </div>
+            <div class="confirm-pass-grid">
+              <div>
+                <span class="pass-label">Khách VIP</span>
+                <strong id="pass-recipient"></strong>
+              </div>
+              <div>
+                <span class="pass-label">Người hộ tống</span>
+                <strong id="pass-sender"></strong>
+              </div>
+              <div class="pass-full hidden" id="pass-gift-row">
+                <span class="pass-label">Quà chuộc lỗi</span>
+                <strong id="pass-gift"></strong>
+              </div>
+              <div class="pass-full" id="pass-sessions"></div>
+            </div>
+          </div>
+
+          <p class="accepted-footer" id="accepted-footer"></p>
+          <button id="btn-replay" class="btn-replay" type="button"></button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal xem ảnh các địa điểm gợi ý -->
+    <div
+      id="places-modal"
+      class="places-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="places-modal-title"
+      hidden
+    >
+      <div class="places-modal-backdrop" id="places-modal-backdrop"></div>
+      <div class="places-modal-panel">
+        <div class="places-modal-header">
+          <div>
+            <span class="places-modal-kicker" id="places-modal-kicker">GỢI Ý ĐỊA ĐIỂM</span>
+            <h3 class="places-modal-title" id="places-modal-title"></h3>
+          </div>
+          <button
+            id="places-modal-close"
+            class="places-modal-close"
+            type="button"
+            aria-label="Đóng danh sách địa điểm"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="places-grid" id="places-grid"></div>
+      </div>
+    </div>
+
+    <script src="./config.js"></script>
+    <script src="./card-logic.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
