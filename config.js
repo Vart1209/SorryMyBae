@@ -90,12 +90,21 @@ window.CARD_CONFIG = {
       title: "Makeup Xinh & Chụp Áo Dài / Sinh Nhật",
       time: "Thứ 7 tuần này • ngày 26/12/2026 • Sáng 09:00",
       location:
-        "Book makeup cho em → Đi chùa cổ hoặc chỗ chụp áo dài gần Gia Lâm, hoặc studio/cafe chụp sinh nhật xinh xẻo",
-      locationButtonLabel: "Xem ảnh chùa & góc chụp gần Gia Lâm 📸",
+        "Book makeup cho em → Đi chùa cổ hoặc chỗ chụp áo dài gần Gia Lâm, hoặc chụp sinh nhật xinh xẻo ở Camy Homes",
+      locationButtonLabel: "Xem ảnh chùa & chỗ chụp sinh nhật 📸",
       plan: "Đưa em đi makeup xinh lung linh → Qua chùa cổ chụp áo dài / chụp bộ ảnh sinh nhật thật xịn 🎀",
       dressCode: "Đồ xinh xẻo chụp concept nèo em oi 👗✨",
       note: "Bấm vào nút địa điểm ở trên để chọn trước background chụp ảnh em ưng nhất nha!",
       places: [
+        {
+          name: "Camy Homes (Option chụp sinh nhật 🎂)",
+          distance: "Chụp concept sinh nhật xinh xỉu ✨",
+          address: "Instagram: @camy.homes",
+          note: "Không gian homestay / concept xinh lung linh siêu hợp chụp bộ ảnh sinh nhật công chúa nè 🎀📸",
+          image: "",
+          mapUrl: "https://www.instagram.com/camy.homes/",
+          mapLabel: "Xem Instagram @camy.homes ↗",
+        },
         {
           name: "Chùa Bút Tháp (Thuận Thành)",
           distance: "Siêu gần • ~7 km từ HV Tòa án (dọc QL17)",

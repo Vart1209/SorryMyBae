@@ -68,6 +68,7 @@
       note: trimString(p.note),
       image: trimString(p.image),
       mapUrl: trimString(p.mapUrl),
+      mapLabel: trimString(p.mapLabel),
     };
   }
 

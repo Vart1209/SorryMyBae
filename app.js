@@ -116,7 +116,7 @@
         link.href = place.mapUrl;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.textContent = "Mở Google Maps ↗";
+        link.textContent = place.mapLabel || "Mở Google Maps ↗";
         body.appendChild(link);
       }
 
