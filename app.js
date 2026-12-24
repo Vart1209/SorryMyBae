@@ -320,6 +320,7 @@
     // Optional music
     if (config.hasMusic) {
       bgmAudio.src = config.musicUrl;
+      bgmAudio.volume = 0.55;
       musicToggle.classList.remove("hidden");
     }
   }

@@ -33,8 +33,8 @@ window.CARD_CONFIG = {
   photoUrl: "",
   photoCaption: "Kỷ niệm xinh của tụi mình 💕",
 
-  // Nhạc nền nhẹ nhàng (TÙY CHỌN): bỏ file .mp3 vào thư mục và điền đường dẫn (vd: "./bgm.mp3")
-  musicUrl: "",
+  // Nhạc nền nhẹ nhàng (TÙY CHỌN): bỏ file .mp3/.m4a vào thư mục và điền đường dẫn
+  musicUrl: "./assets/bgm.m4a",
 
   // Danh sách các buổi đi date (mỗi buổi hiển thị thành 1 tấm vé xinh)
   dateSessions: [
