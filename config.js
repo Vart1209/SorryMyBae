@@ -90,7 +90,7 @@ window.CARD_CONFIG = {
       title: "Makeup Xinh & Chụp Áo Dài / Sinh Nhật",
       time: "Thứ 7 tuần này • ngày 26/12/2026 • Sáng 09:00",
       location:
-        "Book makeup cho em → Đi chùa cổ hoặc chỗ chụp áo dài gần Gia Lâm, hoặc chụp sinh nhật xinh xẻo ở Camy Homes",
+        "Book makeup cho em → Đi chùa cổ hoặc chỗ chụp áo dài gần Gia Lâm, hoặc chụp sinh nhật xinh xẻo ở Camy Homes / Emmei Studio",
       locationButtonLabel: "Xem ảnh chùa & chỗ chụp sinh nhật 📸",
       plan: "Đưa em đi makeup xinh lung linh → Qua chùa cổ chụp áo dài / chụp bộ ảnh sinh nhật thật xịn 🎀",
       dressCode: "Đồ xinh xẻo chụp concept nèo em oi 👗✨",
@@ -104,6 +104,15 @@ window.CARD_CONFIG = {
           image: "",
           mapUrl: "https://www.instagram.com/camy.homes/",
           mapLabel: "Xem Instagram @camy.homes ↗",
+        },
+        {
+          name: "Emmei Studio (Option chụp sinh nhật 📸)",
+          distance: "Studio chụp ảnh xinh xẻo ✨",
+          address: "Facebook: Emmei Studio",
+          note: "Studio concept siêu xinh, lên ảnh ngọt ngào chuẩn gu chụp sinh nhật / nàng thơ nè 💖🎂",
+          image: "",
+          mapUrl: "https://www.facebook.com/emmei.studio",
+          mapLabel: "Xem Facebook Emmei Studio ↗",
         },
         {
           name: "Chùa Bút Tháp (Thuận Thành)",
