@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=20261224c" />
   </head>
   <body>
     <!-- Hiệu ứng nền cánh hoa / tim hồng nhẹ -->
@@ -32,9 +32,9 @@
       aria-pressed="false"
     >
       <span class="music-icon" aria-hidden="true">♪</span>
-      <span class="music-label">Nhạc nền</span>
+      <span class="music-label" id="music-label">Bật nhạc</span>
     </button>
-    <audio id="bgm-audio" loop preload="none"></audio>
+    <audio id="bgm-audio" loop preload="auto"></audio>
 
     <main class="app-shell">
       <!-- MÀN 1: PHONG BÌ HỒNG ĐÓNG -->
@@ -193,8 +193,8 @@
       </div>
     </div>
 
-    <script src="./config.js"></script>
-    <script src="./card-logic.js"></script>
-    <script src="./app.js"></script>
+    <script src="./config.js?v=20261224c"></script>
+    <script src="./card-logic.js?v=20261224c"></script>
+    <script src="./app.js?v=20261224c"></script>
   </body>
 </html>

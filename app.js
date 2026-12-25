@@ -22,6 +22,7 @@
   const btnReplay = document.getElementById("btn-replay");
 
   const musicToggle = document.getElementById("music-toggle");
+  const musicLabel = document.getElementById("music-label");
   const bgmAudio = document.getElementById("bgm-audio");
 
   const placesModal = document.getElementById("places-modal");
@@ -320,7 +321,8 @@
     // Optional music
     if (config.hasMusic) {
       bgmAudio.src = config.musicUrl;
-      bgmAudio.volume = 0.55;
+      bgmAudio.volume = 0.42;
+      bgmAudio.load();
       musicToggle.classList.remove("hidden");
     }
   }
@@ -343,13 +345,20 @@
     }
   }
 
+  function updateMusicButton() {
+    musicToggle.setAttribute("aria-pressed", musicPlaying ? "true" : "false");
+    if (musicLabel) {
+      musicLabel.textContent = musicPlaying ? "Đang phát" : "Bật nhạc";
+    }
+  }
+
   function tryStartMusic() {
     if (!config.hasMusic || musicPlaying) return;
     bgmAudio
       .play()
       .then(() => {
         musicPlaying = true;
-        musicToggle.setAttribute("aria-pressed", "true");
+        updateMusicButton();
       })
       .catch(() => {});
   }
@@ -359,7 +368,7 @@
     if (musicPlaying) {
       bgmAudio.pause();
       musicPlaying = false;
-      musicToggle.setAttribute("aria-pressed", "false");
+      updateMusicButton();
     } else {
       tryStartMusic();
     }
